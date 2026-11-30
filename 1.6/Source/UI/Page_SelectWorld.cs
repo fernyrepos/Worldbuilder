@@ -143,10 +143,10 @@ namespace Worldbuilder
                             World_ExposeData_Patch.worldGenerationData = new WorldGenerationData();
                             World_ExposeData_Patch.worldGenerationData.Init();
                         }
+
+                        PlanetLayerSettingsDefOf.Surface.settings.subdivisions = preset.myLittlePlanetSubcount;
+                        ModCompatibilityHelper.TrySetMLPSubcount(preset.myLittlePlanetSubcount);
                     }
-                    
-                    PlanetLayerSettingsDefOf.Surface.settings.subdivisions = preset.myLittlePlanetSubcount;
-                    ModCompatibilityHelper.TrySetMLPSubcount(preset.myLittlePlanetSubcount);
                 }
                 currentY += rowHeight;
             }
