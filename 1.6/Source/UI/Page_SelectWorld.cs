@@ -43,12 +43,13 @@ namespace Worldbuilder
         public override void PreOpen()
         {
             base.PreOpen();
+            var previousPresetName = selectedPreset?.name;
             World_ExposeData_Patch.WorldPresetName = null;
             EnsureDefaultPreset();
             availablePresets.Clear();
             availablePresets.Add(defaultPreset);
             availablePresets.AddRange(WorldPresetManager.GetAllPresets(true));
-            selectedPreset = defaultPreset;
+            selectedPreset = availablePresets.FirstOrDefault(p => p.name == previousPresetName && IsValid(p, out _)) ?? defaultPreset;
             createWorldParamsPage.ResetFactionCounts();
         }
 
