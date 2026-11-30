@@ -109,10 +109,10 @@ namespace Worldbuilder
                         if (ModsConfig.IsActive(ModCompatibilityHelper.WorldTechLevelPackageId))
                         {
                             ModCompatibilityHelper.TryGetWTLUnrestricted(out var wasUnrestricted);
-                            if (selectedPreset.worldTechLevel != TechLevel.Undefined)
+                            if (preset.worldTechLevel != TechLevel.Undefined)
                             {
                                 ModCompatibilityHelper.TrySetWTLUnrestricted(false);
-                                ModCompatibilityHelper.TrySetWTL(selectedPreset.worldTechLevel);
+                                ModCompatibilityHelper.TrySetWTL(preset.worldTechLevel);
                             }
                             else
                             {
