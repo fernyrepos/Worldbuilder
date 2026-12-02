@@ -43,12 +43,13 @@ namespace Worldbuilder
         public override void PreOpen()
         {
             base.PreOpen();
+            var previousPresetName = selectedPreset?.name;
             World_ExposeData_Patch.WorldPresetName = null;
             EnsureDefaultPreset();
             availablePresets.Clear();
             availablePresets.Add(defaultPreset);
             availablePresets.AddRange(WorldPresetManager.GetAllPresets(true));
-            selectedPreset = defaultPreset;
+            selectedPreset = availablePresets.FirstOrDefault(p => p.name == previousPresetName && IsValid(p, out _)) ?? defaultPreset;
             createWorldParamsPage.ResetFactionCounts();
         }
 
@@ -109,10 +110,10 @@ namespace Worldbuilder
                         if (ModsConfig.IsActive(ModCompatibilityHelper.WorldTechLevelPackageId))
                         {
                             ModCompatibilityHelper.TryGetWTLUnrestricted(out var wasUnrestricted);
-                            if (selectedPreset.worldTechLevel != TechLevel.Undefined)
+                            if (preset.worldTechLevel != TechLevel.Undefined)
                             {
                                 ModCompatibilityHelper.TrySetWTLUnrestricted(false);
-                                ModCompatibilityHelper.TrySetWTL(selectedPreset.worldTechLevel);
+                                ModCompatibilityHelper.TrySetWTL(preset.worldTechLevel);
                             }
                             else
                             {
@@ -143,10 +144,10 @@ namespace Worldbuilder
                             World_ExposeData_Patch.worldGenerationData = new WorldGenerationData();
                             World_ExposeData_Patch.worldGenerationData.Init();
                         }
+
+                        PlanetLayerSettingsDefOf.Surface.settings.subdivisions = preset.myLittlePlanetSubcount;
+                        ModCompatibilityHelper.TrySetMLPSubcount(preset.myLittlePlanetSubcount);
                     }
-                    
-                    PlanetLayerSettingsDefOf.Surface.settings.subdivisions = preset.myLittlePlanetSubcount;
-                    ModCompatibilityHelper.TrySetMLPSubcount(preset.myLittlePlanetSubcount);
                 }
                 currentY += rowHeight;
             }
