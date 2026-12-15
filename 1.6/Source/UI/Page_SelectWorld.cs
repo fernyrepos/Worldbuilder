@@ -271,6 +271,26 @@ namespace Worldbuilder
             {
                 GUI.DrawTexture(rect, thumbnail, ScaleMode.ScaleToFit);
             }
+            if (preset == defaultPreset && ModsConfig.IsActive(ModCompatibilityHelper.ThemingModPackageId))
+            {
+                DrawRecommendedTag(rect);
+            }
+        }
+
+        private static void DrawRecommendedTag(Rect cardRect)
+        {
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            var label = "WB_Recommended".Translate();
+            var size = Text.CalcSize(label);
+            var tagRect = new Rect(cardRect.xMax - size.x - 14f, cardRect.y + 2f, size.x + 14f, 18f);
+            GUI.color = Color.white;
+            Widgets.DrawBoxSolid(tagRect, Widgets.WindowBGFillColor);
+            Widgets.DrawBox(tagRect);
+            Widgets.Label(tagRect, label);
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
         }
         private void DrawRightPanel(Rect rect)
         {

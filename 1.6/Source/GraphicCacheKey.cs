@@ -20,7 +20,8 @@ namespace Worldbuilder
         public AltitudeLayer? layer;
         public float drawScale;
         public float alpha;
-        public GraphicCacheKey(Color? color, Color colorTwo, ThingStyleDef styleDef, int? variationIndex, string selectedImagePath, ThingDef def, ThingDef stuff, float rotation, Vector2 offset, AltitudeLayer? layer, float drawScale, float alpha)
+        public bool mirrorHorizontally;
+        public GraphicCacheKey(Color? color, Color colorTwo, ThingStyleDef styleDef, int? variationIndex, string selectedImagePath, ThingDef def, ThingDef stuff, float rotation, Vector2 offset, AltitudeLayer? layer, float drawScale, float alpha, bool mirrorHorizontally)
         {
             this.color = color;
             this.colorTwo = colorTwo;
@@ -34,6 +35,7 @@ namespace Worldbuilder
             this.layer = layer;
             this.drawScale = drawScale;
             this.alpha = alpha;
+            this.mirrorHorizontally = mirrorHorizontally;
         }
 
         public override int GetHashCode()
@@ -53,6 +55,7 @@ namespace Worldbuilder
                 hash = hash * 23 + layer.GetHashCode();
                 hash = hash * 23 + drawScale.GetHashCode();
                 hash = hash * 23 + alpha.GetHashCode();
+                hash = hash * 23 + mirrorHorizontally.GetHashCode();
                 return hash;
             }
         }
@@ -70,7 +73,8 @@ namespace Worldbuilder
                    offset == other.offset &&
                    layer == other.layer &&
                    drawScale == other.drawScale &&
-                   alpha == other.alpha;
+                   alpha == other.alpha &&
+                   mirrorHorizontally == other.mirrorHorizontally;
         }
 
         public override bool Equals(object obj)

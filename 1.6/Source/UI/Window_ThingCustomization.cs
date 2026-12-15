@@ -380,6 +380,7 @@ namespace Worldbuilder
                 customizationData.rotation = 0f;
                 customizationData.drawScale = 1f;
                 customizationData.alpha = 1f;
+                customizationData.mirrorHorizontally = false;
                 ApplyVisualChanges();
             }
             y += labelHeight + 4f;
@@ -413,6 +414,15 @@ namespace Worldbuilder
                     layerOptions.Add(new FloatMenuOption(layer.ToString(), () => customizationData.altitudeLayer = local));
                 }
                 Find.WindowStack.Add(new FloatMenu(layerOptions));
+            }
+            y += 28f;
+
+            bool mirror = customizationData.mirrorHorizontally;
+            Widgets.CheckboxLabeled(new Rect(x, y, width, 24f), "WB_CustomizeMirrorHorizontal".Translate(), ref mirror);
+            if (mirror != customizationData.mirrorHorizontally)
+            {
+                customizationData.mirrorHorizontally = mirror;
+                ApplyTransformChanges();
             }
 
             return y + 28f;
@@ -760,12 +770,7 @@ namespace Worldbuilder
                         Widgets.DrawHighlight(thumbnailRect);
                     }
                 }
-                Text.Font = GameFont.Small;
-                var labelBox = new Rect(thumbnailRect.x, thumbnailRect.yMax, thumbnailRect.width, 24);
-                Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.DrawBoxSolid(labelBox, new ColorInt(94, 93, 93).ToColor);
-                Widgets.Label(labelBox, item.label);
-                Text.Anchor = TextAnchor.UpperLeft;
+                DrawThumbnailLabelBar(thumbnailRect, item.label);
             }
 
             Widgets.EndScrollView();
@@ -815,6 +820,36 @@ namespace Worldbuilder
             Widgets.DrawHighlight(defaultThumbnailRect);
             DrawLabelBelowThumbnail(defaultThumbnailRect, "WB_CustomizeDefault".Translate());
             Widgets.EndScrollView();
+        }
+
+        private static readonly Dictionary<string, string> labelTruncationCache = new Dictionary<string, string>();
+
+        private static void DrawThumbnailLabelBar(Rect thumbnailRect, string label)
+        {
+            Text.Font = GameFont.Small;
+            var labelBox = new Rect(thumbnailRect.x, thumbnailRect.yMax, thumbnailRect.width, 24f);
+            Widgets.DrawBoxSolid(labelBox, new ColorInt(94, 93, 93).ToColor);
+
+            var shown = label.Truncate(labelBox.width - 6f, labelTruncationCache);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(labelBox, shown);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            if (shown != label)
+            {
+                TooltipHandler.TipRegion(labelBox, label);
+            }
+        }
+
+        private string VariationLabelFor(int index)
+        {
+            var names = WorldbuilderMod.settings.useVefVariationNames ? graphicProps?.optionalNames : null;
+            if (names != null && index >= 0 && index < names.Count && names[index].NullOrEmpty() is false)
+            {
+                return names[index];
+            }
+
+            return "WB_ThingCustomizeVariationLabel".Translate() + (index + 1);
         }
 
         private void DrawVariations(float thumbnailSize, float spacing, float ySpacing, int thumbnailsPerRow, float extraPadding, Rect gridRect)
@@ -881,14 +916,7 @@ namespace Worldbuilder
                         {
                             Widgets.DrawHighlight(thumbnailRect);
                         }
-                        var variationName = "WB_ThingCustomizeVariationLabel".Translate() + (variationIndex + 1);
-                        Text.Font = GameFont.Small;
-                        var labelBox = new Rect(thumbnailRect.x, thumbnailRect.yMax, thumbnailRect.width, 24);
-                        Text.Anchor = TextAnchor.MiddleCenter;
-                        Widgets.DrawBoxSolid(labelBox, new ColorInt(94, 93, 93).ToColor);
-                        Widgets.Label(labelBox, variationName);
-                        Text.Anchor = TextAnchor.UpperLeft;
-                        Text.Font = GameFont.Small;
+                        DrawThumbnailLabelBar(thumbnailRect, VariationLabelFor(variationIndex));
                     }
                     variationIndex++;
                 }

@@ -56,6 +56,8 @@
     <WB_SettingsShowGizmoPawnsDesc>Checkbox for if customize gizmo should be shown on pawns</WB_SettingsShowGizmoPawnsDesc>
     <WB_SettingsHideGizmoDraftedPawns>Hide customize button on drafted pawns</WB_SettingsHideGizmoDraftedPawns>
     <WB_SettingsHideGizmoDraftedPawnsDesc>Hides the customize gizmo while a pawn is drafted, so it does not crowd the combat controls</WB_SettingsHideGizmoDraftedPawnsDesc>
+    <WB_SettingsUseVefVariationNames>Use Vanilla Expanded variation names</WB_SettingsUseVefVariationNames>
+    <WB_SettingsUseVefVariationNamesDesc>When customizing a building that Vanilla Expanded Framework gives named textures, label the variations with those names instead of Variation 1, 2, 3. Some mods leave these names unhelpful or disorganized, so this is off by default.</WB_SettingsUseVefVariationNamesDesc>
     <WB_SettingsShowGizmoPlayerColony>Show customize button on player colony</WB_SettingsShowGizmoPlayerColony>
     <WB_SettingsShowGizmoPlayerColonyDesc>Checkbox for if customize gizmo should be shown on player colonies</WB_SettingsShowGizmoPlayerColonyDesc>
     <WB_SettingsShowGizmoFactionBases>Show customize button on faction bases</WB_SettingsShowGizmoFactionBases>
@@ -85,6 +87,7 @@
     <WB_CreatePresetSaveSuccess>World '{0}' saved successfully.</WB_CreatePresetSaveSuccess>
     <WB_CreatePresetSaveFailed>Failed to save world '{0}'.</WB_CreatePresetSaveFailed>
     <WB_DefaultPresetName>Rimworld</WB_DefaultPresetName>
+    <WB_Recommended>RECOMMENDED</WB_Recommended>
     <WB_DefaultPresetDescription>Rimworlds are diverse worlds lacking in strong central government and low in population density. Because they’re not homogenized by a central government, they tend to see a lot of interaction between people of different technology levels, as travelers crash-land or ancient communities stumble out of their cryptosleep vaults. These planets are often at the rim of known space, hence the name. \n\nThe classic Rimworld experience.</WB_DefaultPresetDescription>
     <WB_RimWorld>Rimworld</WB_RimWorld>
     <WB_PlanetType>Planet type</WB_PlanetType>
@@ -332,6 +335,7 @@
     <WB_CustomizeRotation>Rotation</WB_CustomizeRotation>
     <WB_CustomizeRenderOffset>Visual offset</WB_CustomizeRenderOffset>
     <WB_CustomizeRenderLayer>Visual layer</WB_CustomizeRenderLayer>
+    <WB_CustomizeMirrorHorizontal>Mirror horizontally</WB_CustomizeMirrorHorizontal>
     <WB_DisplayInColonistBar>Display in colonist bar?</WB_DisplayInColonistBar>
     <WB_Narrative>Narrative</WB_Narrative>
 

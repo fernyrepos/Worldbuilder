@@ -49,7 +49,8 @@ namespace Worldbuilder
             loc += finalOffset;
 
             float scale = customData.drawScale;
-            if (scale == 1f)
+            bool mirror = customData.mirrorHorizontally;
+            if (scale == 1f && mirror is false)
             {
                 subGraphic.DrawWorker(loc, rot, thingDef, thing, totalAngle);
                 return;
@@ -60,12 +61,23 @@ namespace Worldbuilder
             {
                 quat *= Quaternion.Euler(Vector3.up * totalAngle);
             }
-            Graphics.DrawMesh(subGraphic.MeshAt(rot), Matrix4x4.TRS(loc, quat, new Vector3(scale, 1f, scale)),
+            Graphics.DrawMesh(mirror ? MirroredMeshAt(rot) : subGraphic.MeshAt(rot), Matrix4x4.TRS(loc, quat, new Vector3(scale, 1f, scale)),
                 subGraphic.MatAt(rot, thing), 0);
             if (subGraphic.ShadowGraphic != null)
             {
                 subGraphic.ShadowGraphic.DrawWorker(loc, rot, thingDef, thing, totalAngle);
             }
+        }
+
+        private Mesh MirroredMeshAt(Rot4 rot)
+        {
+            var size = subGraphic.drawSize;
+            if (rot.IsHorizontal && subGraphic.ShouldDrawRotated is false)
+            {
+                size = size.Rotated();
+            }
+            bool flipped = (rot == Rot4.West && subGraphic.WestFlipped) || (rot == Rot4.East && subGraphic.EastFlipped);
+            return MeshPool.GridPlane(size, flipped is false);
         }
 
         public override void Print(SectionLayer layer, Thing thing, float extraRotation)

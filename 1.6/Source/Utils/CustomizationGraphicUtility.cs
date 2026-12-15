@@ -155,6 +155,11 @@ namespace Worldbuilder
                 texCoords = new Rect(0f, 0.5f, 0.25f, 0.25f);
             }
 
+            if (applyCustomizationTransforms && data != null && data.mirrorHorizontally)
+            {
+                texCoords = new Rect(texCoords.xMax, texCoords.y, -texCoords.width, texCoords.height);
+            }
+
             if (resolvedTexture == null) return;
 
             Vector2 iconTexProportions = new Vector2(resolvedTexture.width, resolvedTexture.height);
@@ -194,13 +199,26 @@ namespace Worldbuilder
                 iconRect.center = drawRect.center;
             }
 
+            bool wholeTexture = texCoords.x == 0f && texCoords.y == 0f && texCoords.width == 1f && texCoords.height == 1f;
+
             if (totalAngle != 0f)
             {
                 Matrix4x4 m = Matrix4x4.TRS(iconRect.center, Quaternion.Euler(0f, 0f, totalAngle), Vector3.one) * Matrix4x4.TRS(-iconRect.center, Quaternion.identity, Vector3.one);
                 GL.PushMatrix();
                 GL.MultMatrix(m);
-                GUI.DrawTextureWithTexCoords(iconRect, resolvedTexture, texCoords);
+                if (wholeTexture)
+                {
+                    GUI.DrawTexture(iconRect, resolvedTexture);
+                }
+                else
+                {
+                    GUI.DrawTextureWithTexCoords(iconRect, resolvedTexture, texCoords);
+                }
                 GL.PopMatrix();
+            }
+            else if (wholeTexture)
+            {
+                GUI.DrawTexture(iconRect, resolvedTexture);
             }
             else
             {

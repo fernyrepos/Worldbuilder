@@ -19,6 +19,7 @@ namespace Worldbuilder
             Scribe_Values.Look(ref showCustomizeGizmoOnThings, "showCustomizeGizmoOnThings", true);
             Scribe_Values.Look(ref showCustomizeGizmoOnPawns, "showCustomizeGizmoOnPawns", true);
             Scribe_Values.Look(ref hideCustomizeGizmoOnDraftedPawns, "hideCustomizeGizmoOnDraftedPawns", true);
+            Scribe_Values.Look(ref useVefVariationNames, "useVefVariationNames", false);
             Scribe_Values.Look(ref showCustomizeGizmoOnPlayerColony, "showCustomizeGizmoOnPlayerColony", true);
             Scribe_Values.Look(ref showCustomizeGizmoOnFactionBases, "showCustomizeGizmoOnFactionBases", true);
             Scribe_Values.Look(ref showCustomizeGizmoOnMapMarkers, "showCustomizeGizmoOnMapMarkers", true);
@@ -43,6 +44,7 @@ namespace Worldbuilder
         public bool showCustomizeGizmoOnThings = true;
         public bool showCustomizeGizmoOnPawns = true;
         public bool hideCustomizeGizmoOnDraftedPawns = true;
+        public bool useVefVariationNames = false;
         public bool showCustomizeGizmoOnPlayerColony = true;
         public bool showCustomizeGizmoOnFactionBases = true;
         public bool showCustomizeGizmoOnMapMarkers = true;

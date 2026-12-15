@@ -15,6 +15,7 @@ namespace Worldbuilder
         public const string WorldTechLevelPackageId = "m00nl1ght.WorldTechLevel";
         public const string VFEInsectoids2PackageId = "OskarPotocki.VFE.Insectoid2";
         public const string FactionTerritoriesPackageId = "jaeger972.factionterritories";
+        public const string ThemingModPackageId = "ferny.themingformodpack";
         private static FieldInfo wtlUnrestrictedField;
         private static object wtlSettingsInstance;
         private static FieldInfo wtlUnrestrictedValueField;

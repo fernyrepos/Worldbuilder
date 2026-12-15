@@ -23,7 +23,7 @@ namespace Worldbuilder
                 settings = GetSettings<WorldbuilderSettings>();
             });
             harmony = new Harmony("WorldbuilderMod");
-            harmony.PatchAll();
+            harmony.PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
             LongEventHandler.ExecuteWhenFinished(delegate
             {
                 ApplyGraphicPatches(harmony);
@@ -160,6 +160,7 @@ namespace Worldbuilder
             listingStandard.CheckboxLabeled("WB_SettingsShowGizmoFactionBases".Translate(), ref settings.showCustomizeGizmoOnFactionBases, "WB_SettingsShowGizmoFactionBasesDesc".Translate());
             listingStandard.CheckboxLabeled("WB_SettingsShowGizmoMapMarkers".Translate(), ref settings.showCustomizeGizmoOnMapMarkers, "WB_SettingsShowGizmoMapMarkersDesc".Translate());
             listingStandard.CheckboxLabeled("WB_SettingsShowContentSourceOnScrollWindow".Translate(), ref settings.showContentSourceOnScrollWindow);
+            listingStandard.CheckboxLabeled("WB_SettingsUseVefVariationNames".Translate(), ref settings.useVefVariationNames, "WB_SettingsUseVefVariationNamesDesc".Translate());
 
             listingStandard.Gap(24f);
 

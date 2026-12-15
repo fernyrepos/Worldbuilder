@@ -69,6 +69,7 @@ namespace Worldbuilder
         public Vector2 drawOffset = Vector2.zero;
         public float drawScale = 1f;
         public float alpha = 1f;
+        public bool mirrorHorizontally = false;
         public AltitudeLayer? altitudeLayer;
         public bool displayCustomPortraitInColonistBar = false;
         public string syncedFilePath;
@@ -123,6 +124,7 @@ namespace Worldbuilder
             Scribe_Values.Look(ref drawOffset, "drawOffset", Vector2.zero);
             Scribe_Values.Look(ref drawScale, "drawScale", 1f);
             Scribe_Values.Look(ref alpha, "alpha", 1f);
+            Scribe_Values.Look(ref mirrorHorizontally, "mirrorHorizontally", false);
             Scribe_Values.Look(ref altitudeLayer, "altitudeLayer");
             Scribe_Values.Look(ref displayCustomPortraitInColonistBar, "displayCustomPortraitInColonistBar", defaultValue: false);
             Scribe_Values.Look(ref syncedFilePath, "syncedFilePath");
@@ -189,7 +191,7 @@ namespace Worldbuilder
             {
                 shader = styleDef.graphicData.shaderType.Shader;
             }
-            var key = new GraphicCacheKey(color, colorTwo, styleDef, variationIndex, selectedImagePath, def, stuff, rotation, drawOffset, altitudeLayer, drawScale, alpha);
+            var key = new GraphicCacheKey(color, colorTwo, styleDef, variationIndex, selectedImagePath, def, stuff, rotation, drawOffset, altitudeLayer, drawScale, alpha, mirrorHorizontally);
             if (graphicCache.TryGetValue(key, out Graphic resultGraphic))
             {
                 thing.LogMessage("Result graphic: " + resultGraphic + " - styleDef: " + styleDef);
@@ -260,7 +262,7 @@ namespace Worldbuilder
             }
 
             Graphic finalGraphic = baseGraphic;
-            bool hasTransform = rotation != 0f || drawOffset != Vector2.zero || altitudeLayer.HasValue || drawScale != 1f;
+            bool hasTransform = rotation != 0f || drawOffset != Vector2.zero || altitudeLayer.HasValue || drawScale != 1f || mirrorHorizontally;
 
             if (hasTransform && baseGraphic != null)
             {
@@ -287,7 +289,7 @@ namespace Worldbuilder
                 Log.Error("No shader found for " + def);
                 return null;
             }
-            var key = new GraphicCacheKey(color, Color.white, styleDef, variationIndex, selectedImagePath, def, stuff, rotation, drawOffset, altitudeLayer, drawScale, alpha);
+            var key = new GraphicCacheKey(color, Color.white, styleDef, variationIndex, selectedImagePath, def, stuff, rotation, drawOffset, altitudeLayer, drawScale, alpha, mirrorHorizontally);
             if (graphicCacheDef.TryGetValue(key, out Graphic resultGraphic))
             {
                 return resultGraphic;
@@ -348,7 +350,7 @@ namespace Worldbuilder
             }
 
             Graphic finalGraphic = baseGraphic;
-            bool hasTransform = rotation != 0f || drawOffset != Vector2.zero || altitudeLayer.HasValue || drawScale != 1f;
+            bool hasTransform = rotation != 0f || drawOffset != Vector2.zero || altitudeLayer.HasValue || drawScale != 1f || mirrorHorizontally;
 
             if (hasTransform && baseGraphic != null)
             {
