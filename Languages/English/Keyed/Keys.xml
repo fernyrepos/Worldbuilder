@@ -161,6 +161,10 @@
     <WB_FactionIconSharedWarning>Multiple factions of this type exist. Due to technical limitations, the icon will be shared by all factions of this type.</WB_FactionIconSharedWarning>
     <WB_CustomizeSaveToThisSettlement>Save to this settlement</WB_CustomizeSaveToThisSettlement>
     <WB_CustomizeSaveToFaction>Save to the faction</WB_CustomizeSaveToFaction>
+    <WB_CustomizeSaveFactionEmblem>Save as faction emblem</WB_CustomizeSaveFactionEmblem>
+    <WB_CustomizeChooseFactionEmblem>Choose an available icon to save as the faction emblem.</WB_CustomizeChooseFactionEmblem>
+    <WB_CustomizeUseFactionEmblem>Use faction emblem for this settlement</WB_CustomizeUseFactionEmblem>
+    <WB_CustomizeFactionEmblemSaved>Faction emblem saved.</WB_CustomizeFactionEmblemSaved>
     <WB_FactionNameLabel>Faction name:</WB_FactionNameLabel>
     <WB_SetFactionIcon>Set faction's icons</WB_SetFactionIcon>
     <WB_DescriptionLabel>Description:</WB_DescriptionLabel>
@@ -196,6 +200,12 @@
     <WB_MapEditorSelectBiome>Select biome</WB_MapEditorSelectBiome>
     <WB_MapEditorSelectLandmark>Select landmark</WB_MapEditorSelectLandmark>
     <WB_MapEditorSelectTileFeature>Select tile feature</WB_MapEditorSelectTileFeature>
+    <WB_TileSpeciesChoose>Choose species</WB_TileSpeciesChoose>
+    <WB_TileSpeciesAutomatic>Automatic</WB_TileSpeciesAutomatic>
+    <WB_TileSpeciesPickTile>Choose a world tile…</WB_TileSpeciesPickTile>
+    <WB_TileSpeciesChooseTile>Choose a world tile to see eligible species.</WB_TileSpeciesChooseTile>
+    <WB_TileSpeciesNone>No eligible species</WB_TileSpeciesNone>
+    <WB_TileSpeciesSkipped>{0} was skipped because it was not eligible for {1}.</WB_TileSpeciesSkipped>
     <WB_MapEditorSelectRockType>Select stone type</WB_MapEditorSelectRockType>
     <WB_MapEditorEditPollution>Edit pollution</WB_MapEditorEditPollution>
     <WB_MapEditorPollutionBrush>Pollution brush</WB_MapEditorPollutionBrush>
@@ -203,6 +213,8 @@
     <WB_MapEditorPollutionDescription>Paint or erase world tile pollution using the current brush size.</WB_MapEditorPollutionDescription>
     <WB_MapEditorBiotechRequired>Requires Biotech.</WB_MapEditorBiotechRequired>
     <WB_EditRivers>Edit rivers</WB_EditRivers>
+    <WB_RiverFlowLoop>This stroke would make the river flow in a loop. Choose another endpoint or erase the connecting segment first.</WB_RiverFlowLoop>
+    <WB_RiverFlowLength>This stroke would make the river longer than the game can save with a consistent flow direction.</WB_RiverFlowLength>
     <WB_EditRoads>Edit roads</WB_EditRoads>
     <WB_Select>Select</WB_Select>
 
@@ -226,6 +238,10 @@
     <WB_TileBrushBrushShapeRugged>Rugged</WB_TileBrushBrushShapeRugged>
     <WB_TileBrushBrushShapeRectangle>Rectangle</WB_TileBrushBrushShapeRectangle>
     <WB_TileBrushBrushRadius>Brush radius: {0}</WB_TileBrushBrushRadius>
+    <WB_TileBrushCurrentDropdown>Current direction: {0}</WB_TileBrushCurrentDropdown>
+    <WB_TileBrushCurrentKeepExisting>Keep existing</WB_TileBrushCurrentKeepExisting>
+    <WB_TileBrushCurrentStagnant>Stagnant</WB_TileBrushCurrentStagnant>
+    <WB_TileBrushCurrentRequiresRiver>Select river terrain to set a current.</WB_TileBrushCurrentRequiresRiver>
     <WB_TileBrushToolTerrain>Terrain</WB_TileBrushToolTerrain>
     <WB_TileBrushToolWater>Water</WB_TileBrushToolWater>
     <WB_TileBrushToolPlants>Plants</WB_TileBrushToolPlants>
@@ -378,6 +394,19 @@
     <WB_Large>Large</WB_Large>
     <WB_SavePreset>Save Preset</WB_SavePreset>
     <WB_LoadPreset>Load Preset</WB_LoadPreset>
+    <WB_GenerationPresets>Presets</WB_GenerationPresets>
+    <WB_GenerationPresetName>Preset name</WB_GenerationPresetName>
+    <WB_GenerationPresetSaveSeed>Save seed</WB_GenerationPresetSaveSeed>
+    <WB_GenerationPresetInvalidName>Enter a valid preset name of up to 40 characters.</WB_GenerationPresetInvalidName>
+    <WB_GenerationPresetDuplicate>A preset named '{0}' already exists.</WB_GenerationPresetDuplicate>
+    <WB_GenerationPresetFileError>Could not access the preset file. {0}</WB_GenerationPresetFileError>
+    <WB_GenerationPresetInvalidFile>This file is not a world generation preset.</WB_GenerationPresetInvalidFile>
+    <WB_GenerationPresetBusy>Wait for the game to finish saving or loading, then try again.</WB_GenerationPresetBusy>
+    <WB_GenerationPresetFolderConflict>The Presets folder contains a saved planet. Move that planet folder before saving generation presets here.</WB_GenerationPresetFolderConflict>
+    <WB_GenerationPresetFactionLimit>This preset exceeds the current limit for {0} ({1}).</WB_GenerationPresetFactionLimit>
+    <WB_GenerationPresetSkippedFactions>Loaded the preset without {0}.</WB_GenerationPresetSkippedFactions>
+    <WB_GenerationPresetInvalidSettings>This preset contains missing or invalid generation settings.</WB_GenerationPresetInvalidSettings>
+    <WB_GenerationPresetTerritoryUnavailable>The insect territory scale is unavailable.</WB_GenerationPresetTerritoryUnavailable>
     <WB_HidePreview>Show/hide world preview</WB_HidePreview>
     <WB_SavePlanetGenParams>Save planet generation parameters</WB_SavePlanetGenParams>
     <WB_SavePlanetGenParams_Tooltip>Save current planet generation settings (biomes, terrain, climate, etc.) to this world preset. Seed is excluded.</WB_SavePlanetGenParams_Tooltip>
@@ -404,6 +433,8 @@
     <WB_EditPopulation>Edit population</WB_EditPopulation>
     <WB_PopEditor_Xenotypes>Xenotypes</WB_PopEditor_Xenotypes>
     <WB_PopEditor_XenotypesTotal>Total: {0}</WB_PopEditor_XenotypesTotal>
+    <WB_PopEditor_BalanceTo100>Balance to 100%</WB_PopEditor_BalanceTo100>
+    <WB_PopEditor_AddNew>Add new</WB_PopEditor_AddNew>
     <WB_PopEditor_SingularMember>Singular member name</WB_PopEditor_SingularMember>
     <WB_PopEditor_PluralMember>Plural member name</WB_PopEditor_PluralMember>
     <WB_PopEditor_LeaderTitle>Leader title</WB_PopEditor_LeaderTitle>

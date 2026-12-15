@@ -1,4 +1,4 @@
 {
     "dotnet.preferCSharpExtension": true,
-    "dotnet.defaultSolution": "1.6/Source/Worldbuilder.sln"
+    "dotnet.defaultSolution": "1.7/Source/Worldbuilder.sln"
 }
