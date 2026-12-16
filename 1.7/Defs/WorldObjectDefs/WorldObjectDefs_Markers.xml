@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <WorldObjectDef>
+        <defName>WB_MapMarker</defName>
+        <label>marker</label>
+        <description>A location marked on the map.</description>
+        <worldObjectClass>Worldbuilder.WorldObject_MapMarker</worldObjectClass>
+        <texture>Worldbuilder/UI/Gizmos/AddMarker</texture>
+        <expandingIcon>true</expandingIcon>
+        <expandingIconTexture>Worldbuilder/UI/Gizmos/AddMarker</expandingIconTexture>
+        <canHaveFaction>false</canHaveFaction>
+        <selectable>true</selectable>
+        <neverMultiSelect>false</neverMultiSelect>
+        <useDynamicDrawer>true</useDynamicDrawer>
+    </WorldObjectDef>
+
+</Defs>

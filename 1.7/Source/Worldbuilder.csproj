@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Worldbuilder</RootNamespace>
+    <AssemblyName>Worldbuilder</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\workshop\content\294100</WorkshopDir>
+    <GeologicalLandformsDir Condition="'$(GeologicalLandformsDir)' == ''">$(WorkshopDir)\2773943594\1.7\Lunar\Components</GeologicalLandformsDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Optimize>true</Optimize>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <Optimize>true</Optimize>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityStubs" HintPath="$(RimWorldDir)\UnityStubs.dll" Private="false" />
+    <Reference Include="Waylith" HintPath="$(RimWorldDir)\Waylith.dll" Private="false" />
+    <Reference Include="Waylith.Injection" HintPath="$(RimWorldDir)\Waylith.Injection.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(WorkshopDir)\2009463077\1.7\Assemblies\0Harmony.dll" Private="false" />
+    <Reference Include="VEF" HintPath="$(WorkshopDir)\2023507013\1.7\Assemblies\VEF.dll" Private="false" />
+    <Reference Include="GeologicalLandforms" HintPath="$(GeologicalLandformsDir)\GeologicalLandforms.dll" Private="false" />
+    <Reference Include="TerrainGraph" HintPath="$(GeologicalLandformsDir)\TerrainGraph.dll" Private="false" />
+    <Reference Include="MapPreview" HintPath="$(GeologicalLandformsDir)\MapPreview.dll" Private="false" />
+    <Reference Include="LunarFramework" HintPath="$(GeologicalLandformsDir)\LunarFramework.dll" Private="false" />
+  </ItemGroup>
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Publicize Include="Assembly-CSharp" />
+    <DoNotPublicize Include="Assembly-CSharp:Verse.MapEvents.PathCostRecalculate" />
+    <DoNotPublicize Include="Assembly-CSharp:Verse.MapEvents.RoofChanged" />
+  </ItemGroup>
+</Project>

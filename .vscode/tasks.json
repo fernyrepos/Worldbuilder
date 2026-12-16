@@ -13,7 +13,9 @@
             "command": "dotnet",
             "args": [
                 "build",
-                "${workspaceFolder}/1.6/Source/Worldbuilder.csproj"
+                "${workspaceFolder}/1.7/Source/Worldbuilder.csproj",
+                "-c",
+                "Release"
             ],
             "problemMatcher": "$msCompile",
             "group": {
